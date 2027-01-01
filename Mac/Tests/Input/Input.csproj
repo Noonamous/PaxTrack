@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Core/Core.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The resources are addressed by assembly name. -->
+    <AssemblyName>PaxTrack</AssemblyName>
+    <RootNamespace>PaxTrack</RootNamespace>
+    <StartupObject>PaxTrack.InputTest</StartupObject>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="$(PaxRoot)Source/Brand/Dove.png" Link="Brand/Dove.png" />
+    <AvaloniaXaml Include="$(PaxRoot)Mac/App/App.axaml" Link="App.axaml" />
+    <AvaloniaXaml Include="$(PaxRoot)Mac/App/Desk/Theme.axaml" Link="Desk/Theme.axaml" />
+    <Compile Include="$(PaxRoot)Mac/App/**/*.cs" Exclude="$(PaxRoot)Mac/App/bin/**;$(PaxRoot)Mac/App/obj/**" LinkBase="App" />
+    <Compile Include="$(PaxRoot)Source/Desk/PlaybackLatency.cs" Link="App/Desk/PlaybackLatency.cs" />
+  </ItemGroup>
+</Project>

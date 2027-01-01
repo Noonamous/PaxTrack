@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaxTrack local stage display v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {
+      "const": "paxtrack.stage"
+    },
+    "version": {
+      "const": 1
+    },
+    "session": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "observedAt": {
+      "$ref": "#/$defs/time"
+    },
+    "expiresAt": {
+      "$ref": "#/$defs/time"
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "song": {
+          "$ref": "#/$defs/title"
+        },
+        "section": {
+          "$ref": "#/$defs/title"
+        },
+        "cue": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f]*$"
+        },
+        "nextSection": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/title"
+            }
+          ]
+        },
+        "nextReason": {
+          "enum": [
+            "none",
+            "order",
+            "return",
+            "queue",
+            "hold",
+            "repeat",
+            "range",
+            "source"
+          ]
+        },
+        "transport": {
+          "enum": [
+            "stationary",
+            "countIn",
+            "playing",
+            "ended"
+          ]
+        },
+        "armed": {
+          "type": "boolean"
+        },
+        "sourceFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "sourceFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "sourceRate": {
+          "const": 48000
+        },
+        "tempo": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 24,
+          "maximum": 360
+        },
+        "beatsPerBar": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "beat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "countRemaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "step": {
+          "$ref": "#/$defs/step"
+        },
+        "pass": {
+          "$ref": "#/$defs/pass"
+        },
+        "passes": {
+          "$ref": "#/$defs/pass"
+        },
+        "queuedStep": {
+          "$ref": "#/$defs/step"
+        },
+        "sectionLoop": {
+          "type": "boolean"
+        },
+        "rangeStartFrame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 86399999
+        },
+        "rangeEndFrame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "wraps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "nextReason": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "nextSection": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nextSection": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transport": {
+                "const": "countIn"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "countRemaining": {
+                "minimum": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "countRemaining": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rangeStartFrame": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rangeEndFrame": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "rangeEndFrame": {
+                "type": "integer"
+              },
+              "queuedStep": {
+                "type": "null"
+              },
+              "sectionLoop": {
+                "const": false
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "song",
+        "section",
+        "cue",
+        "nextSection",
+        "nextReason",
+        "transport",
+        "armed",
+        "sourceFrame",
+        "sourceFrames",
+        "sourceRate",
+        "tempo",
+        "bpm",
+        "beatsPerBar",
+        "beat",
+        "countRemaining",
+        "step",
+        "pass",
+        "passes",
+        "queuedStep",
+        "sectionLoop",
+        "rangeStartFrame",
+        "rangeEndFrame",
+        "wraps"
+      ]
+    }
+  },
+  "$defs": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "step": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 512
+    },
+    "pass": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    }
+  },
+  "required": [
+    "protocol",
+    "version",
+    "session",
+    "sequence",
+    "observedAt",
+    "expiresAt",
+    "display"
+  ]
+}

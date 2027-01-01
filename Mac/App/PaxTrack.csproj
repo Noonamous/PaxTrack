@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Core/Core.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifiers>osx-arm64;osx-x64;win-x64</RuntimeIdentifiers>
+    <RootNamespace>PaxTrack</RootNamespace>
+    <AssemblyName>PaxTrack</AssemblyName>
+    <Product>PaxTrack</Product>
+    <Description>Local multitrack player for worship teams</Description>
+    <Company>Pax</Company>
+    <Version>0.1.0</Version>
+    <!-- The patch release the Windows package uses. -->
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <DebugType>embedded</DebugType>
+    <UseAppHost>true</UseAppHost>
+    <SelfContained>true</SelfContained>
+    <!-- One executable holds the managed code, so an app bundle contains only
+         Mach-O files where codesign expects code. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ApplicationIcon Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(PaxRoot)Source/Brand/Dove.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="$(PaxRoot)Source/Brand/Dove.png" Link="Brand/Dove.png" />
+    <!-- Playback memory policy is identical on both systems. -->
+    <Compile Include="$(PaxRoot)Source/Desk/PlaybackLatency.cs" Link="Shared/Desk/PlaybackLatency.cs" />
+  </ItemGroup>
+</Project>

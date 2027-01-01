@@ -1,0 +1,222 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Ported from Source/Desk/Theme.xaml. Colors, sizes and states match the Windows desk. -->
+  <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
+    <Setter Property="Background" Value="#24262A"/>
+    <Setter Property="Foreground" Value="#F3F4F6"/>
+    <Setter Property="BorderBrush" Value="#484A50"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="11,6"/>
+    <Setter Property="FontFamily" Value="fonts:Inter#Inter"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MaxWidth" Value="420"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextElement.Foreground="{TemplateBinding Foreground}">
+            <ContentPresenter.Styles>
+              <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+            </ContentPresenter.Styles>
+          </ContentPresenter>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#F1F2F3"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Padding" Value="12,6"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="21"/>
+    <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    <Setter Property="ToolTip.ShowDelay" Value="500"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <Border Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"/>
+          <Border Name="Hover" Background="#20BAC7D8" CornerRadius="{TemplateBinding CornerRadius}" Opacity="0" IsHitTestVisible="False"/>
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          <Border Name="Focus" BorderBrush="#C8DEFF" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" Opacity="0" Margin="-1" IsHitTestVisible="False"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[Tag=row]"><Setter Property="CornerRadius" Value="9"/></Style>
+    <Style Selector="^[Tag=chip]"><Setter Property="CornerRadius" Value="6"/></Style>
+    <Style Selector="^[Tag=tile]"><Setter Property="CornerRadius" Value="0"/></Style>
+    <Style Selector="^:pointerover /template/ Border#Hover"><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="^:pressed /template/ Border#Hover"><Setter Property="Background" Value="#437A8793"/><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="^:focus /template/ Border#Focus"><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.39"/><Setter Property="Cursor" Value="Arrow"/></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+    <Setter Property="Background" Value="#212327"/>
+    <Setter Property="Foreground" Value="#F1F2F3"/>
+    <Setter Property="BorderBrush" Value="#3C4045"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CaretBrush" Value="White"/>
+    <Setter Property="SelectionBrush" Value="#708FBE"/>
+    <Setter Property="SelectionForegroundBrush" Value="#F1F2F3"/>
+    <Setter Property="Padding" Value="11,6"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="IBeam"/>
+    <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    <Setter Property="ContextFlyout" Value="{DynamicResource SimpleTextBoxContextFlyout}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Field" Background="{TemplateBinding Background}" CornerRadius="9" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+          <ScrollViewer Name="PART_ScrollViewer" Margin="{TemplateBinding Padding}" AllowAutoHide="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}"
+                           CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}" CaretBrush="{TemplateBinding CaretBrush}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                           SelectionStart="{TemplateBinding SelectionStart, Mode=TwoWay}" SelectionEnd="{TemplateBinding SelectionEnd, Mode=TwoWay}"
+                           SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                           TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}"
+                           LineHeight="{TemplateBinding LineHeight}" LetterSpacing="{TemplateBinding LetterSpacing}"
+                           PasswordChar="{TemplateBinding PasswordChar}" RevealPassword="{TemplateBinding RevealPassword}"/>
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:focus /template/ Border#Field"><Setter Property="BorderBrush" Value="#B3D5FE"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.55"/></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PageRegion" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Template"><ControlTemplate><Border Background="Transparent"/></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="ScrollGrip" TargetType="Thumb">
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Template">
+      <ControlTemplate><Border Background="Transparent"><Border Background="#45494F" Margin="2" CornerRadius="4"/></Border></ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Cursor" Value="Arrow"/>
+    <Style Selector="^:vertical">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}" DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+              <Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource PageRegion}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource PageRegion}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource ScrollGrip}" MinHeight="24"/>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:horizontal">
+      <Setter Property="Height" Value="11"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Track Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}" DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+              <Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource PageRegion}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource PageRegion}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource ScrollGrip}" MinWidth="24"/>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </ControlTheme>
+
+  <!-- Bars take their own space, as on Windows, so they never cover a control. -->
+  <ControlTheme x:Key="{x:Type ScrollViewer}" TargetType="ScrollViewer">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto">
+          <ScrollContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Margin="{TemplateBinding Padding}"
+                                  HorizontalSnapPointsType="{TemplateBinding HorizontalSnapPointsType}" VerticalSnapPointsType="{TemplateBinding VerticalSnapPointsType}"
+                                  ScrollViewer.IsScrollInertiaEnabled="{TemplateBinding IsScrollInertiaEnabled}">
+            <ScrollContentPresenter.GestureRecognizers>
+              <ScrollGestureRecognizer CanHorizontallyScroll="{Binding CanHorizontallyScroll, ElementName=PART_ContentPresenter}" CanVerticallyScroll="{Binding CanVerticallyScroll, ElementName=PART_ContentPresenter}"
+                                       IsScrollInertiaEnabled="{Binding (ScrollViewer.IsScrollInertiaEnabled), ElementName=PART_ContentPresenter}"/>
+            </ScrollContentPresenter.GestureRecognizers>
+          </ScrollContentPresenter>
+          <ScrollBar Name="PART_HorizontalScrollBar" Orientation="Horizontal" Grid.Row="1"/>
+          <ScrollBar Name="PART_VerticalScrollBar" Orientation="Vertical" Grid.Column="1"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="FaderSpace" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Template"><ControlTemplate><Border Background="Transparent"/></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderTrail" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Template"><ControlTemplate><Border Background="Transparent"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Foreground}"/></Border></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderTrailUp" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Template"><ControlTemplate><Border Background="Transparent"><Border Width="4" CornerRadius="2" Background="{TemplateBinding Foreground}"/></Border></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderKnob" TargetType="Thumb">
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Width" Value="12"/><Setter Property="Height" Value="12"/>
+    <Setter Property="Template"><ControlTemplate><Border CornerRadius="6" Background="#F4F6FA"/></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderCap" TargetType="Thumb">
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    <Setter Property="Width" Value="32"/><Setter Property="Height" Value="16"/>
+    <Setter Property="Template"><ControlTemplate><Border CornerRadius="5" Background="#F4F6FA"/></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+    <Setter Property="Foreground" Value="#E1E3E6"/>
+    <Setter Property="Background" Value="#33373D"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    <Style Selector="^:horizontal">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent" MinHeight="22" MinWidth="18">
+            <Border Name="Ring" CornerRadius="6" BorderThickness="1" BorderBrush="Transparent"/>
+            <Border Height="4" CornerRadius="2" Margin="4,0" VerticalAlignment="Center" Background="{TemplateBinding Background}"/>
+            <Track Name="PART_Track" Margin="3,0" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource FaderTrail}" Foreground="{TemplateBinding Foreground}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource FaderSpace}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource FaderKnob}"/>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:vertical">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent" MinHeight="22" MinWidth="18">
+            <Border Name="Ring" CornerRadius="6" BorderThickness="1" BorderBrush="Transparent"/>
+            <Border Width="4" CornerRadius="2" Margin="0,7" HorizontalAlignment="Center" Background="{TemplateBinding Background}"/>
+            <Track Name="PART_Track" Margin="0,4" Orientation="Vertical" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource FaderTrailUp}" Foreground="{TemplateBinding Foreground}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource FaderSpace}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource FaderCap}"/>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:focus /template/ Border#Ring"><Setter Property="BorderBrush" Value="#B3D5FE"/></Style>
+  </ControlTheme>
+</ResourceDictionary>

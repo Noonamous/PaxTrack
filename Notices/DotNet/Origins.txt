@@ -1,0 +1,24 @@
+PaxTrack    self-contained Windows x64 build    .NET 10.0.16
+
+The original license files were copied from the restored packages. The
+Host and Runtime third-party notices are both retained even where identical.
+The Desktop package provides LICENSE. A separate WPF notice is included from
+the upstream source at the exact commit in its NuGet metadata.
+
+Runtime    Microsoft.NETCore.App.Runtime.win-x64 10.0.16
+https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.16
+
+Host       Microsoft.NETCore.App.Host.win-x64 10.0.16
+https://www.nuget.org/packages/Microsoft.NETCore.App.Host.win-x64/10.0.16
+
+Desktop    Microsoft.WindowsDesktop.App.Runtime.win-x64 10.0.16
+https://www.nuget.org/packages/Microsoft.WindowsDesktop.App.Runtime.win-x64/10.0.16
+
+WPF third-party notices    source snapshot
+https://github.com/dotnet/dotnet/blob/70751fcf866e05a69b085a8d9e233b5da81aef80/src/wpf/THIRD-PARTY-NOTICES.TXT
+
+The .nupkg fingerprints recorded in SHA256SUMS.txt cover complete
+dependency archives as restored. These archives are build inputs, stored
+in Build\NuGet during a rebuild. The end-user package includes the publish
+output and license records. The app host is stamped with PaxTrack metadata
+and the project icon.

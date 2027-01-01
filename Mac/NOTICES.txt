@@ -1,0 +1,46 @@
+PaxTrack for macOS    0.1.0    Alpha 1
+
+The MIT license in LICENSE.txt covers original PaxTrack application and test
+code, scripts and original documentation. Retain that license with copies.
+
+Identity and content
+
+The Pax name and dove are the supplied project identity and remain with their
+respective owner. The app icon places the supplied dove on the desk's own dark
+background. The code license grants no trademark or separate artwork rights.
+Obtain permission or replace the identity before distributing a separately
+branded build. Interface icons are original vector drawings.
+
+The included soundcheck is generated locally from test tones, pulses and
+metronome clicks. No song catalog, commercial recordings, licensed worship
+stems, MIDI or notation are bundled. Using the software conveys no recording,
+performance, synchronization or redistribution rights in any imported media.
+A portable set backup contains actual audio and notes. Keep it private unless
+you have permission to distribute it.
+
+Components delivered with this alpha (texts are in Notices)
+
+* Microsoft .NET runtime 10.0.16 for macOS, MIT. See DotNet.
+* Avalonia 12.2.2, MIT, including its native macOS library, Simple theme and
+  the third-party work listed in its notice. See Avalonia.
+* SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 with the native Skia and
+  HarfBuzz libraries. MIT, with separate terms for the native code. See Graphics.
+* The Inter typeface 3.19, SIL Open Font License 1.1. See Inter.
+* MicroCom 0.11.7, MIT. See MicroCom.
+* Tmds.DBus.Protocol 0.94.1, MIT. Part of Avalonia's Linux support, included
+  but unused on macOS. See Tmds.DBus.
+* The pitch and tempo component uses Signalsmith Stretch 1.4.0 and Signalsmith
+  Linear 0.6.6 under MIT. See Stretch.
+* When the two PaxTrack native libraries are built with Zig, they can contain
+  parts of Zig's compiler support code (MIT, see Compiler) and LLVM's libc++
+  and compiler-rt (Apache License 2.0 with LLVM Exceptions, which permits
+  object code without a further notice).
+
+CoreAudio, AudioToolbox, AppKit and other frameworks are services of macOS.
+No Apple SDK header or library is included. PaxTrack declares the parts of the
+public interfaces it calls.
+
+PaxTrack uses its own application code and data formats. Reference product
+names identify workflows only. No endorsement, proprietary implementation,
+trademarks of third-party products, subscription benefits, third-party content
+or live control access are supplied.

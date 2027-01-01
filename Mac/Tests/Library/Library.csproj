@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Core/Core.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Library</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(PaxRoot)Tests/Library/*.cs" Exclude="$(PaxRoot)Tests/Library/CodecFixtures.cs;$(PaxRoot)Tests/Library/CompressedTests.cs" LinkBase="Tests" />
+    <Compile Include="*.cs" />
+    <Compile Include="../../App/Verification/MacFixtures.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+PaxTrack for Windows x64    0.1.0    Local preview
+
+The MIT license in LICENSE covers original PaxTrack application and test code,
+scripts and original documentation. Retain that license with copies.
+
+Identity and content
+
+The Pax name and dove are the supplied project identity. The source PNG, ICO,
+embedded identity and their appearance in screenshots remain with their
+respective owner. The code license grants no trademark or separate artwork
+rights. Obtain permission or replace the identity before distributing a
+separately branded build. Interface icons are original vector drawings.
+Windows system fonts are referenced by family name.
+
+The included soundcheck is generated locally from test tones, pulses and
+metronome clicks. No song catalog, commercial recordings, licensed worship
+stems, MIDI or notation are bundled. Using the software conveys no recording,
+performance, synchronization or redistribution rights in any imported media.
+A portable set backup contains actual audio and notes. Keep it private unless
+you have permission to distribute it.
+
+Components delivered with this preview
+
+* The self-contained executable includes the Microsoft .NET 10.0.16 Windows
+  x64 app host, .NET runtime and Windows Desktop runtime. Their packages
+  identify the MIT license. Their own component notices and platform terms
+  remain in force. See Notices\DotNet for licenses, third-party notices,
+  package coordinates, fingerprints and an upstream WPF notice.
+* The x64 pitch and tempo bridge uses Signalsmith Stretch 1.4.0 and
+  Signalsmith Linear 0.6.6 under MIT. See Notices\Stretch for the upstream
+  copyright texts, exact revisions and hashes. Only the listed headers
+  from these projects are used.
+* The bridge was built with the release static Visual C++ runtime. Microsoft
+  compiler and runtime components remain subject to the applicable toolchain
+  terms. See Notices\Stretch\Origins.txt. No development environment or
+  standalone Visual C++ installer is bundled.
+* WASAPI, Windows Media Foundation, the local file system and Windows session
+  notifications are platform services. Codec availability varies by computer.
+
+PaxTrack uses its own application code and data formats. Reference product
+names identify workflows only. No endorsement, proprietary implementation,
+trademarks of third-party products, subscription benefits, third-party
+content or live control access are supplied.

@@ -1,0 +1,30 @@
+# Keep operator recordings, sets, cue feeds and backups local.
+/Data/
+*.paxtrack
+*.wav
+*.wave
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.wma
+*.mid
+*.midi
+
+# Rebuildable Windows artifacts and private app test copies.
+/Build/
+/Release/
+/Packages/
+/Evidence/Portable/
+/Evidence/Relocation.txt
+/Evidence/Storage.txt
+/Evidence/Restore.txt
+/PACKAGE-SHA256.txt
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.log
+*.pdb
+*.zip

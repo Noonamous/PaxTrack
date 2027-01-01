@@ -1,0 +1,38 @@
+<Project>
+  <!-- The portable Windows sources are linked, never copied. The Mac files beside
+       this one replace only what depends on Windows. Mac/PORTING.md lists each pair. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NuGetAudit>false</NuGetAudit>
+    <PaxRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</PaxRoot>
+    <PathMap>$(PaxRoot)=/_/PaxTrack/</PathMap>
+    <PaxNativeRid>$(RuntimeIdentifier)</PaxNativeRid>
+    <PaxNativeRid Condition="'$(PaxNativeRid)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">win-x64</PaxNativeRid>
+    <PaxNativeRid Condition="'$(PaxNativeRid)' == '' And $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">osx-arm64</PaxNativeRid>
+    <PaxNativeRid Condition="'$(PaxNativeRid)' == ''">osx-x64</PaxNativeRid>
+    <PaxNative>$(PaxRoot)Build/Mac/Native/$(PaxNativeRid)/</PaxNative>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(PaxRoot)Source/Core/*.cs" LinkBase="Shared/Core" />
+    <Compile Include="$(PaxRoot)Source/Mixer/*.cs" LinkBase="Shared/Mixer" />
+    <Compile Include="$(PaxRoot)Source/Library/*.cs" Exclude="$(PaxRoot)Source/Library/LocalFiles.cs;$(PaxRoot)Source/Library/MediaSources.cs" LinkBase="Shared/Library" />
+    <Compile Include="$(PaxRoot)Source/Preflight/*.cs" LinkBase="Shared/Preflight" />
+    <Compile Include="$(PaxRoot)Source/Stage/*.cs" Exclude="$(PaxRoot)Source/Stage/StageFiles.cs" LinkBase="Shared/Stage" />
+    <Compile Include="$(PaxRoot)Source/Work/*.cs" LinkBase="Shared/Work" />
+    <Compile Include="$(PaxRoot)Source/Processing/*.cs" LinkBase="Shared/Processing" />
+    <Compile Include="$(PaxRoot)Source/Audio/OutputRate.cs" LinkBase="Shared/Audio" />
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" LinkBase="Mac" />
+    <None Include="$(PaxNative)*.dylib;$(PaxNative)*.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="PaxNativePresent" BeforeTargets="CoreCompile">
+    <ItemGroup><PaxNativeFile Include="$(PaxNative)*.dylib;$(PaxNative)*.dll" /></ItemGroup>
+    <Error Condition="'@(PaxNativeFile->Count())' != '2'" Text="Run Mac/Tools/build-native.sh $(PaxNativeRid) first." />
+  </Target>
+</Project>

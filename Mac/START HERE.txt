@@ -1,0 +1,51 @@
+PaxTrack for Mac    0.1.0 alpha 1
+
+THIS IS AN UNTESTED ALPHA. It was built on Windows and has never run on a
+Mac. It is not signed with an Apple Developer ID and not notarized. Do not
+use it for a service. Keep your usual playback system ready.
+
+1. Check that you have the right download
+   Apple menu, About This Mac. Chip M1 or later: macOS-arm64.
+   Processor Intel: macOS-x64. Use macOS 15 or later. Versions 12 to 14
+   are not blocked, but .NET 10 is not supported there.
+
+2. Move PaxTrack to Applications
+
+3. Allow this copy to open
+   macOS blocks apps without an Apple signature and may say PaxTrack is
+   damaged. First compare the SHA-256 of the ZIP with the one published
+   beside the download:
+
+      shasum -a 256 ~/Downloads/PaxTrack-*.zip
+
+   If it matches, open Terminal and run:
+
+      xattr -dr com.apple.quarantine /Applications/PaxTrack.app
+      open /Applications/PaxTrack.app
+
+   This removes the download mark from PaxTrack only. Do not turn off
+   Gatekeeper. If it still does not open, run this once and try again:
+
+      codesign --force --deep --sign - /Applications/PaxTrack.app
+
+4. Run the built-in checks. They use no audio device
+      /Applications/PaxTrack.app/Contents/MacOS/PaxTrack --verify-mac; echo $?
+      /Applications/PaxTrack.app/Contents/MacOS/PaxTrack --verify; echo $?
+   Each should end with 0. Leave the windows alone while they run.
+
+5. First sound, on an isolated output only
+   Turn the console and speakers all the way down. Use headphones or a
+   spare interface first. Playback is silent until you open Outputs, choose
+   a device, review the set and press Arm output. Play is a separate step.
+   Escape or Command + Period stops and disarms.
+
+If something goes wrong, send the Mac model, the macOS version, what you
+did, and these files if they exist:
+   ~/Library/Logs/PaxTrack/Evidence/Launcher
+   ~/Library/Application Support/PaxTrack/failure.log
+If the app never opens, start it from Terminal with the path in step 4 but
+without --verify, and send what it prints.
+
+The guide and licenses are in the app: Help, Guide and Licenses.
+To remove PaxTrack, delete the app. Its sets stay in
+~/Library/Application Support/PaxTrack until you delete that folder.

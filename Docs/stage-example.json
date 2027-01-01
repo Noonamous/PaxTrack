@@ -1,0 +1,33 @@
+{
+  "protocol": "paxtrack.stage",
+  "version": 1,
+  "session": "947ce5618c2b41b8b7f19b6a3e7cea22",
+  "sequence": 18,
+  "observedAt": "2026-01-01T12:00:00.000Z",
+  "expiresAt": "2026-01-01T12:00:02.000Z",
+  "display": {
+    "song": "Channel check",
+    "section": "Levels",
+    "cue": "Match the reference level.",
+    "nextSection": "Pulses",
+    "nextReason": "order",
+    "transport": "playing",
+    "armed": false,
+    "sourceFrame": 600000,
+    "sourceFrames": 2880000,
+    "sourceRate": 48000,
+    "tempo": 1,
+    "bpm": 96,
+    "beatsPerBar": 4,
+    "beat": 1,
+    "countRemaining": 0,
+    "step": 2,
+    "pass": 1,
+    "passes": 1,
+    "queuedStep": null,
+    "sectionLoop": false,
+    "rangeStartFrame": null,
+    "rangeEndFrame": null,
+    "wraps": 0
+  }
+}
